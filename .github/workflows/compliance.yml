@@ -1,0 +1,29 @@
+name: Compliance as Code Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  compliance-check:
+    name: Run Compliance Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Install Chef InSpec
+        run: |
+          curl https://omnitruck.chef.io/install.sh | sudo bash -s -- -P inspec
+
+      - name: Display InSpec Version
+        run: inspec version
+
+      - name: Validate InSpec Profile
+        run: inspec check compliance --chef-license=accept-silent
+
+      - name: Run Compliance Checks
+        run: inspec exec compliance --chef-license=accept-silent
