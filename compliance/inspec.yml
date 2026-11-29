@@ -1,0 +1,9 @@
+name: experiment9-compliance
+title: Experiment 9 - Compliance as Code
+maintainer: Tanuj
+copyright: Tanuj
+license: MIT
+summary: Compliance checks for the Experiment 9 sample application
+version: 1.0.0
+supports:
+  platform: os
